@@ -12,15 +12,25 @@ public class MovimentacaoCavalo : MonoBehaviour
     public float velocidadeRotacaoGalope = 35f;
     public float suavidadeGiro = 4f;
 
-private float giroSuave;
-
     public bool maoDireita = true;
 
     public float velocidadeReal;
 
-    private float velocidade = 0f;
-    private float limite = 1.246f;
+    [Header("Som dos cascos")]
+    [Range(0f, 1f)] public float volumeGalope = 0.55f;
+    [Range(0.03f, 0.4f)] public float transicaoSom = 0.12f;
+
+    private const float Passo = 1.246f;
+    private const float Trote = 2.984f;
+    private const float Galope = 4.5f;
+    private const int PassadasPorGravacao = 4;
+
+    private int andamento;
+    private float giroSuave;
+    private float velocidade;
+    private float limite = Passo;
     private float velocidadeVertical;
+    private AudioSource somCascos;
 
     private CharacterController controller;
 
@@ -32,6 +42,21 @@ private float giroSuave;
 
         if (animator != null)
             animator.applyRootMotion = false;
+
+        AudioClip clipe = Resources.Load<AudioClip>("GalopeAreia");
+        if (clipe == null)
+        {
+            Debug.LogWarning("Som GalopeAreia ausente em Resources.", this);
+            return;
+        }
+
+        // Fonte exclusiva do cavalo do jogador. A câmera já tem AudioListener.
+        somCascos = gameObject.AddComponent<AudioSource>();
+        somCascos.playOnAwake = false;
+        somCascos.loop = true;
+        somCascos.spatialBlend = 0f;
+        somCascos.volume = 0f;
+        somCascos.clip = clipe;
     }
 
     void Update()
@@ -40,13 +65,13 @@ private float giroSuave;
 
         // Escolha do andamento
         if (Input.GetKeyDown(KeyCode.Alpha1))
-            limite = 1.246f;
+            limite = Passo;
 
         if (Input.GetKeyDown(KeyCode.Alpha2))
-            limite = 2.984f;
+            limite = Trote;
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
-            limite = 4.5f;
+            limite = Galope;
 
         // Aceleração e desaceleração
         float alvo = 0f;
@@ -64,35 +89,16 @@ private float giroSuave;
             velocidade, alvo, taxa * dt
         );
 
-        // Rotação progressiva
-float giro = 0f;
+        float giro = 0f;
+        if (Input.GetKey(KeyCode.A)) giro -= 1f;
+        if (Input.GetKey(KeyCode.D)) giro += 1f;
 
-if (Input.GetKey(KeyCode.A))
-    giro -= 1f;
-
-if (Input.GetKey(KeyCode.D))
-    giro += 1f;
-
-giroSuave = Mathf.MoveTowards(
-    giroSuave, giro, suavidadeGiro * dt
-);
-
-float fator = Mathf.InverseLerp(
-    0f, 4.5f, velocidade
-);
-
-float rotacao = Mathf.Lerp(
-    velocidadeRotacao,
-    velocidadeRotacaoGalope,
-    fator
-);
-
-if (velocidade > 0.05f)
-{
-    transform.Rotate(
-        0, giroSuave * rotacao * dt, 0
-    );
-}
+        giroSuave = Mathf.MoveTowards(giroSuave, giro, suavidadeGiro * dt);
+        float rotacao = Mathf.Lerp(velocidadeRotacao, velocidadeRotacaoGalope,
+            velocidade / Galope);
+        float curva = CalcularCurva(giroSuave, velocidade);
+        if (curva != 0f)
+            transform.Rotate(0f, curva * rotacao * dt, 0f);
 
         // Gravidade
         if (controller.isGrounded &&
@@ -117,15 +123,7 @@ if (velocidade > 0.05f)
 
         velocidadeReal = v.magnitude;
 
-        // Seleção automática da animação
-        int andamento = 0;
-
-        if (velocidadeReal >= 3f)
-            andamento = 3;
-        else if (velocidadeReal >= 1.45f)
-            andamento = 2;
-        else if (velocidadeReal >= 0.08f)
-            andamento = 1;
+        andamento = EscolherAndamento(velocidadeReal, andamento, alvo);
 
         // Comunicação com o Animator
         if (animator != null)
@@ -137,5 +135,68 @@ if (velocidade > 0.05f)
             animator.SetInteger("Andamento", andamento);
             animator.SetBool("MaoDireita", maoDireita);
         }
+    }
+
+    private static float CalcularCurva(float giro, float velocidadeAtual)
+    {
+        // Reduz a virada nos primeiros passos e ao parar, sem girar no lugar.
+        float apoio = Mathf.InverseLerp(0.05f, Passo * 0.5f, velocidadeAtual);
+        float intensidade = Mathf.SmoothStep(0f, 1f, Mathf.Abs(giro));
+        return Mathf.Sign(giro) * intensidade * apoio;
+    }
+
+    private static int EscolherAndamento(float real, int anterior, float alvo)
+    {
+        // Uma pequena folga na saída evita oscilações junto aos limites.
+        // O trote máximo (2,984) deve sempre sair do galope ao selecionar 2.
+        float inicioGalope = anterior == 3 && alvo == Galope ? 2.90f : 3f;
+        if (real >= inicioGalope) return 3;
+        if (real >= (anterior >= 2 ? 1.35f : 1.45f)) return 2;
+        if (real >= (anterior >= 1 ? 0.05f : 0.08f)) return 1;
+        return 0;
+    }
+
+    private void LateUpdate()
+    {
+        if (somCascos == null) return;
+
+        bool galopando = andamento == 3 && controller.isGrounded;
+        float alvo = galopando ? volumeGalope : 0f;
+        float dt = Time.deltaTime;
+        float passoVolume = Mathf.Max(0.01f, volumeGalope) * dt /
+            Mathf.Max(0.03f, transicaoSom);
+        if (volumeGalope <= 0f) passoVolume = 1f;
+        somCascos.volume = Mathf.MoveTowards(somCascos.volume, alvo, passoVolume);
+
+        if (somCascos.volume <= 0.001f)
+        {
+            if (somCascos.isPlaying) somCascos.Stop();
+            return;
+        }
+
+        if (galopando && animator != null && animator.isActiveAndEnabled &&
+            animator.runtimeAnimatorController != null && animator.layerCount > 0)
+        {
+            AnimatorStateInfo estado = animator.IsInTransition(0)
+                ? animator.GetNextAnimatorStateInfo(0)
+                : animator.GetCurrentAnimatorStateInfo(0);
+
+            // O loop contém quatro passadas. Cada ciclo do galope contém uma.
+            if (estado.length > 0f && (estado.IsName("Base Layer.Galope_Direita") ||
+                estado.IsName("Base Layer.Galope_Esquerda")))
+            {
+                float ritmo = somCascos.clip.length / (PassadasPorGravacao * estado.length);
+                somCascos.pitch = Mathf.Clamp(ritmo, 0.8f, 1.4f);
+            }
+        }
+
+        if (galopando && !somCascos.isPlaying) somCascos.Play();
+    }
+
+    private void OnDisable()
+    {
+        if (somCascos == null) return;
+        somCascos.Stop();
+        somCascos.volume = 0f;
     }
 }

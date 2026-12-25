@@ -1,0 +1,11 @@
+﻿categoria;idade_personagem_min;idade_personagem_max;altura_min_m;altura_max_m
+Iniciante Preliminar;7;;0,60;0,65
+Iniciante Principal;8;;0,80;0,85
+Aspirante;8;;0,90;0,95
+Mini-Mirim;9;11;1,00;1,05
+Pré-Mirim;11;13;1,10;1,20
+Mirim;12;14;1,20;1,30
+Pré-Júnior;14;16;1,30;1,35
+Júnior;14;18;1,40;1,45
+Sênior;18;;1,35;1,45
+Sênior Top;18;;1,50;1,60

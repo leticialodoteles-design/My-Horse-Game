@@ -61,20 +61,26 @@
     <Compile Include="Assets\Rider\OlharCavaleiro.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\IKCascos.cs" />
     <Compile Include="Assets\Horse\01_Unity\AudioCascos\EstadoContatoCasco.cs" />
+    <Compile Include="Assets\Horse\Personalizacao\MenuPersonalizacaoCavalo.cs" />
+    <Compile Include="Assets\Horse\Marcacoes\MarcacoesCavalo.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\CavaloTesteAndamentos.cs" />
     <Compile Include="Assets\Rider\ExtensaoBracosSalto.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
+    <Compile Include="Assets\Horse\Equipamentos\EquipamentosCavalo.cs" />
     <Compile Include="Assets\Horse\01_Unity\AudioCascos\AudioCascos.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\MovimentacaoCavalo.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\AnimacaoSalto.cs" />
     <Compile Include="Assets\Rider\PosturaCavaleiro.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\AdaptacaoTerreno.cs" />
     <Compile Include="Assets\Rider\InclinacaoCavaleiro.cs" />
+    <Compile Include="Assets\Horse\Pelagens\PelagensCavalo.cs" />
     <Compile Include="Assets\Rider\MaosCavaleiro.cs" />
     <Compile Include="Assets\Percursos\Camera\CameraEditorPercursos.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\CameraCavalo.cs" />
     <Compile Include="Assets\Rider\RedeasDinamicas.cs" />
     <Compile Include="Assets\Rider\DinamicaCavaleiro.cs" />
+    <Compile Include="Assets\Horse\Personalizacao\PreviaCavaloPersonalizacao.cs" />
+    <Compile Include="Assets\Horse\Estilos\EstilosCavalo.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\ConfiguracaoObstaculoPercurso.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\ObstaculoEditavelPercurso.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\PreparadorSalto.cs" />
@@ -84,6 +90,8 @@
     <Compile Include="Assets\Horse\01_Unity\Scripts\SensorCascos.cs" />
     <Compile Include="Assets\Horse\01_Unity\Scripts\FlexionamentoCavalo.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\EditorObstaculosPercurso.cs" />
+    <Compile Include="Assets\Horse\Equipamentos\Correcoes\RemoverMantaAntiga.cs" />
+    <Compile Include="Assets\Percursos\InterfacePercurso.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\ObstaculoPersonalizadoRuntime.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -91,6 +99,7 @@
     <None Include="Assets\Percursos\Obstaculos\Shaders\PreviaPercurso.shader" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorLight.uss" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorDark.uss" />
+    <None Include="Assets\Horse\Marcacoes\ComporMarcacoes.shader" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

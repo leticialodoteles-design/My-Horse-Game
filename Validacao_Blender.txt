@@ -1,0 +1,13 @@
+Armature [True, True]
+Cube [True, True, True, True, True, True, True]
+Crina e topete [True, True, True, True, True, True, True]
+Ferraduras [True, True, True, True, True, True, True]
+Cauda em mechas [True, True, True, True, True, True, True]
+ACOES identicas: 17
+VERIFICADO: geometria, topologia, pesos, UV original, slots, hierarquia, rig e keyframes identicos.
+7 conjuntos confirmados; as duas UVs permanecem identicas.
+Blender 4.3.2
+Read blend: "/workspace/scratch/0098f0659079/pelagens_entrega/Blender/Cavalo_Polido_6_Pelagens.blend"
+Read blend: "/workspace/scratch/0098f0659079/tordilho2_entrega/Blender/Cavalo_Polido_7_Pelagens.blend"
+
+Blender quit

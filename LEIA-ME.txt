@@ -1,0 +1,45 @@
+MEU JOGO DE CAVALOS — ADIÇÃO DE TORDILHO 2
+
+Este pacote completo inclui as sete pelagens; também permite atualizar
+uma instalação anterior das seis pelagens sem trocar o FBX, texturas
+anteriores, rig ou animações.
+
+INSTALAÇÃO NOVA: extraia todo o ZIP, feche o Unity e execute
+INSTALAR_PELAGENS.bat. Informe a pasta raiz do projeto. Abra o Unity,
+importe o novo FBX e selecione na Hierarchy. Use Tools > Meu jogo de
+cavalos > Personalizacao > Configurar cavalo selecionado.
+
+ATUALIZAÇÃO DE UMA INSTALAÇÃO DAS SEIS PELAGENS:
+1. Extraia este ZIP em uma pasta separada.
+2. Feche o Unity.
+3. Execute ATUALIZAR_TORDILHO2.bat e informe a pasta raiz do projeto Unity.
+   O instalador verifica o conteúdo dos dois scripts antigos, faz backup e
+   atualiza apenas esses scripts próprios do sistema de pelagens; os
+   materiais novos/de metadados são acrescentados. Não sobrescreve scripts
+   personalizados ou arquivos diferentes do pacote anterior.
+4. Abra Unity, aguarde a compilação e selecione o cavalo configurado.
+5. Vá a Tools > Meu jogo de cavalos > Personalizacao >
+   Adicionar Tordilho 2 ao cavalo selecionado.
+6. Escolha Tordilho 2 no Inspector do componente Pelagens Cavalo e clique
+   em Aplicar pelagem. Os seis conjuntos existentes não são redefinidos.
+   Se o cavalo ainda não estiver configurado, use Configurar cavalo
+   selecionado (o configurador novo já registra sete pelagens).
+
+No menu de jogo futuro, o índice da nova opção é 6. Os índices 0 a 5
+permanecem exatamente iguais.
+
+BLENDER: abra Blender/Cavalo_Polido_7_Pelagens.blend. No texto interno
+Trocar_Pelagem.py, escreva pelagem = 'Tordilho2' e execute Alt+P.
+
+A versão Blender usa o material original do cavalo (imagem Cavalo_BaseColor.png
+original, 1024 x 1024, empacotada) e suas cores de crina e cauda, sem pintura
+nova, usando explicitamente a UVMap original. Para o Unity, o mesmo
+BaseColor foi reamostrado em 2048 x 2048 para a UV exclusiva do FBX de
+pelagens. As marcas e emendas preexistentes da textura original continuam
+presentes. A iluminação e a amostragem podem dar pequenas diferenças
+visuais entre Blender e Unity. Nenhuma alteração de geometria, pesos,
+animações ou UV foi feita ao modelo. O Unity não foi executado aqui:
+teste em uma cópia de cena antes de usar no jogo.
+
+As instruções complementares de instalação e teste da primeira versão
+estão em LEIA-ME_BASE.txt (onde se lê seis, agora são sete).

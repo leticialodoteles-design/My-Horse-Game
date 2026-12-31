@@ -1,0 +1,66 @@
+[
+  {
+    "path": "Editor/InstalarPelagens.cs",
+    "old": "040745d0e317d0fa742b3f15244438647295450e0afc00b313c843bccc11352a",
+    "new": "30aad34868be23d817d2b84b463f670aee4c13bea117a1a48728432a9c1ec1b3",
+    "old_normalized": "040745d0e317d0fa742b3f15244438647295450e0afc00b313c843bccc11352a",
+    "new_normalized": "30aad34868be23d817d2b84b463f670aee4c13bea117a1a48728432a9c1ec1b3"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Corpo.mat",
+    "old": null,
+    "new": "7eb80265f606021844c0e30f8bcd8f13b891f73b6b20e93fa33bfd37464be526"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Corpo.mat.meta",
+    "old": null,
+    "new": "73cdf82cc920616db36fd59306eff7832f4c6b791d68a0613848db071bfe4cd5"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Crina_1.mat",
+    "old": null,
+    "new": "1f0774bd4be7c23e8aee8f8b98611053097f4ec241dadb64f525a5f6822ad1cb"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Crina_1.mat.meta",
+    "old": null,
+    "new": "dbc64fb0f70f2fc53fc69ef4d443733c6a0675f84f63188bca389e6a4216aa1c"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Crina_2.mat",
+    "old": null,
+    "new": "fa2b5f815ab1dbf47dd1bb40a10ee2bf83c5451469b9a32ad8e87a01cd15de99"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Crina_2.mat.meta",
+    "old": null,
+    "new": "2d462237a7bb684b1238774ca99f7a86935e756e2d02d04408af3dc39d0afdb4"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Crina_3.mat",
+    "old": null,
+    "new": "ef6b640ac1488f755a6e5bcca7c1976580adf49b2a38640f0e514774be512e3e"
+  },
+  {
+    "path": "Materiais/Pelagem_Tordilho2_Crina_3.mat.meta",
+    "old": null,
+    "new": "fdfbfd3c0cdf5d6d7a8a9053cded916174d67470c803432c9f3f3669e29161b8"
+  },
+  {
+    "path": "PelagensCavalo.cs",
+    "old": "b6f1e6fa14eea0a68b5e61d8cc838c7c144787ec6e576212a30b2c3dc9295b1b",
+    "new": "6347d34c7693eed9d2f068669e984d18a8f54fb158b8563c332d37a8e40a0b3c",
+    "old_normalized": "b6f1e6fa14eea0a68b5e61d8cc838c7c144787ec6e576212a30b2c3dc9295b1b",
+    "new_normalized": "6347d34c7693eed9d2f068669e984d18a8f54fb158b8563c332d37a8e40a0b3c"
+  },
+  {
+    "path": "Texturas/Tordilho2_BaseColor.png",
+    "old": null,
+    "new": "ac9e1344057891eae355cc93e6043eb7b1591ad917031061fd3062ca8fed8fc3"
+  },
+  {
+    "path": "Texturas/Tordilho2_BaseColor.png.meta",
+    "old": null,
+    "new": "c1232e896b7be63ad767a2c3f0e9fb02ead92427ef10c527ca8b413da74dc13c"
+  }
+]

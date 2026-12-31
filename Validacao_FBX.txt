@@ -1,0 +1,9 @@
+FBX version: 7400
+UV FBX [('UV_Pelagens_Export', 51040), ('UVMap_Original', 51040)]
+RIG FBX 49
+ACOES FBX 17 ['Armature|Armature|Galope_Direita_00_Aceleracao_InPlace', 'Armature|Armature|Galope_Direita_01_Curto_InPlace', 'Armature|Armature|Galope_Direita_02_Medio_InPlace', 'Armature|Armature|Galope_Direita_03_Longo_InPlace', 'Armature|Armature|Galope_Esquerda_00_Aceleracao_InPlace', 'Armature|Armature|Galope_Esquerda_01_Curto_InPlace', 'Armature|Armature|Galope_Esquerda_02_Medio_InPlace', 'Armature|Armature|Galope_Esquerda_03_Longo_InPlace', 'Armature|Armature|Parado_01_Respiracao_InPlace', 'Armature|Armature|Passo_00_Aceleracao_InPlace', 'Armature|Armature|Passo_01_Curto_InPlace', 'Armature|Armature|Passo_02_Medio_InPlace', 'Armature|Armature|Passo_03_Longo_InPlace', 'Armature|Armature|Trote_00_Aceleracao_InPlace', 'Armature|Armature|Trote_01_Curto_InPlace', 'Armature|Armature|Trote_02_Medio_InPlace', 'Armature|Armature|Trote_03_Longo_InPlace']
+MATERIAIS FBX [('Cauda em mechas', ['Pelagem_Castanho_Crina_1', 'Pelagem_Castanho_Crina_2', 'Pelagem_Castanho_Crina_3']), ('Crina e topete', ['Pelagem_Castanho_Crina_1', 'Pelagem_Castanho_Crina_2', 'Pelagem_Castanho_Crina_3']), ('Cube', ['Pelagem_Castanho_Corpo', 'Material do olho', 'Boca | Vinco labial', 'Casco | grafite natural', 'Casco | sola escura']), ('Ferraduras', ['Ferradura | aco acetinado', 'Ferradura | borda de aco', 'Ferradura | canal escuro', 'Ferradura | detalhe metalico'])]
+FBX validado: 2 UV, 49 ossos, 17 acoes, pesos normalizados
+Blender 4.3.2
+
+Blender quit

@@ -60,13 +60,19 @@
     <Compile Include="Assets\Horse\01_Unity\Scripts\Editor\CavaloPrepararAndamentos.cs" />
     <Compile Include="Assets\Rider\Modelos\Editor\ConfigurarModelosCavaleiro.cs" />
     <Compile Include="Assets\Horse\01_Unity\SaltoLongo\Editor\InstalarSaltoLongo.cs" />
+    <Compile Include="Assets\Horse\Estilos\Editor\InstalarEstilosCavalo.cs" />
     <Compile Include="Assets\Horse\01_Unity\AudioCascos\Editor\InstalarAudioCascos.cs" />
     <Compile Include="Assets\Percursos\Camera\Editor\InstalarCameraPercursos.cs" />
+    <Compile Include="Assets\Horse\Marcacoes\Editor\InstalarMarcacoesCavalo.cs" />
+    <Compile Include="Assets\Horse\Equipamentos\Editor\InstalarEquipamentosCavalo.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\Editor\AtivarPersonalizacaoPercurso.cs" />
+    <Compile Include="Assets\Horse\Personalizacao\Editor\InstalarMenuPersonalizacao.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\Editor\InstalarEditorObstaculos.cs" />
     <Compile Include="Assets\Percursos\Obstaculos\Editor\IntegrarObstaculosESaltos.cs" />
     <Compile Include="Assets\Horse\01_Unity\Animacoes_Salto\Editor\VincularSaltoExtraAlto.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\Horse\Equipamentos\Editor\CorrigirMantaELigas.cs" />
+    <Compile Include="Assets\Horse\Pelagens\Editor\InstalarPelagens.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

@@ -1,0 +1,69 @@
+MEU JOGO DE CAVALOS — PACOTE INCREMENTAL DE PELAGENS 1.0
+
+CONTEÚDO
+• Blender/Cavalo_Polido_7_Pelagens.blend: cópia do Cavalo_Polido.blend com sete
+  conjuntos de materiais e imagens Base Color embaladas no próprio .blend.
+• Unity/Assets/Horse/Pelagens/: novo FBX com 49 ossos e 17 animações, sete
+  texturas sRGB 2048 × 2048, 28 materiais de pelagem URP/Lit, oito materiais
+  auxiliares URP/Lit, scripts C# e metadados das texturas e materiais.
+• Previas/: renders reais do modelo, com as sete cores e comparativo.
+
+BLENDER
+1. Abra a cópia em Blender 4.3 ou posterior. A pelagem inicial é Castanho.
+2. Para trocar todas as cores de uma vez, abra o espaço de trabalho Scripting.
+3. No Text Editor, escolha o texto interno Trocar_Pelagem.py. Altere a variável
+   pelagem para Castanho, Alazao, Preto, Tordilho, Palomino, Baio ou Tordilho2.
+4. Execute o texto com Alt+P. Corpo, crina e cauda serão atualizados.
+   Alternativamente, selecione manualmente os materiais Pelagem_... nos slots.
+5. Não é necessário substituir seu arquivo original.
+
+UNITY (URP)
+1. Faça backup/commit do projeto. Extraia o ZIP em uma pasta separada.
+2. Rode INSTALAR_PELAGENS.bat (Windows) e informe a pasta raiz do projeto,
+   ex.: D:\My horse game. O instalador só cria Assets/Horse/Pelagens se ela
+   ainda não existir; não substitui arquivos. Alternativa: copie apenas a
+   pasta Unity/Assets/Horse/Pelagens para Assets/Horse/ no Unity.
+3. Aguarde o Unity terminar de importar e compilar. Crie uma cena de teste.
+4. Arraste Cavalo_Pelagens.fbx da nova pasta para a Hierarchy. No Inspector do
+   FBX, confira Rig = Generic e Animation = Import Animation (as 17 animações
+   estão no FBX). Não marque Generate Lightmap UVs neste modelo.
+5. Selecione o objeto raiz do cavalo na Hierarchy e vá em
+   Tools > Meu jogo de cavalos > Personalizacao > Configurar cavalo selecionado.
+6. No componente Pelagens Cavalo, escolha a opção Pelagem e clique em
+   Aplicar pelagem. Há sete opções. Este componente também aplica a opção
+   ao iniciar a cena.
+7. Opcional: para integrar ao seu cavalo polido que já tem Animator, câmera,
+   física, áudio e scripts, DUPLIQUE a instância ou o prefab antes do teste.
+   Selecione somente a cópia na Hierarchy e use o mesmo menu. O instalador
+   só troca o sharedMesh do corpo se os nomes e bindposes dos ossos forem
+   compatíveis e você confirmar. Não modifica seus scripts, Animator,
+   colliders, crina, cauda, olhos, cascos ou ferraduras existentes; apenas
+   reatribui os materiais da pelagem e a malha do corpo com UV adequada.
+   Se ele detectar incompatibilidade, abandona sem alterar nada e pede
+   o uso do FBX novo. Transfira seu controlador/configurações para uma
+   cópia do novo modelo manualmente, se necessário.
+8. Para integrar a um menu futuro, use PelagensCavalo.AplicarIndice(int),
+   que aceita 0 Castanho, 1 Alazão, 2 Preto, 3 Tordilho, 4 Palomino, 5 Baio, 6 Tordilho 2.
+   Não há ainda um painel de personalização dentro do jogo nem salvamento.
+
+NOTA TÉCNICA SOBRE UV
+A UVMap existente contém áreas fortemente sobrepostas (cerca de 97% dos pixels
+ocupados tiveram conflitos espaciais na análise). As marcas anatômicas não
+podem ser pintadas nessa UV sem aparecerem em lugares indevidos.
+O .blend mantém a UVMap original exatamente e adiciona UV_Pelagens, usada
+explicitamente pelos sete materiais. No FBX incremental a primeira UV
+(UV_Pelagens_Export) é a UV das pelagens, necessária ao URP/Lit padrão; a
+segunda (UVMap_Original) contém os valores originais. Não houve alteração
+de posições de vértices, topologia, pesos, esqueleto ou ações no .blend.
+O exportador/importador FBX pode dividir vértices em fronteiras UV; isso é
+normal. Não aplique as texturas diretamente ao FBX antigo sem o atlas novo.
+
+ANTES DE USAR NO JOGO
+• Testar todas as sete cores e os saltos/andamentos em uma cópia de cena.
+• A cor renderizada depende de luz e tonemapping. Os renders são do Blender.
+• As cores/padrões são procedurais originais; o estilo/modelagem se mantém.
+• Materiais usam rugosidade uniforme ajustada (smoothness) e textura de cor
+  com variações sutis; não há normal map independente.
+• A estrutura e os clips foram conferidos em Blender. Não foi possível
+  executar o projeto Unity nesta máquina: menu, importador URP e integração
+  na cena real precisam ser validados no Unity do seu computador.
